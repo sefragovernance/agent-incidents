@@ -1,0 +1,40 @@
+name: Tip about an incident
+description: Tell us about a case where an AI agent, or agent tooling, changed something real. A maintainer checks it against a primary source; nothing here is published as sent.
+title: "Tip: "
+labels: ["tip"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This issue is public. If you would rather not be seen, send the tip by mail to incidents@sefra.io with the subject "Incident tip".
+
+        A tip is a lead, not an entry. A maintainer finds a primary source, writes the entry in the register's own words, and credits you only if you ask. Please do not name private individuals. How entries are chosen: https://incidents.sefra.io/method
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What the agent or the tool changed, deleted, sent or exposed, in which system, and roughly when.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to the best sources you know, primary first, such as a post-mortem, a security advisory, an official statement, or the account of the person it happened to. News articles help us find those.
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the incident
+      options:
+        - None, I read about it
+        - It happened to me or my organisation
+        - I found or researched it
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: Leave empty to stay uncredited, or write how you want to be credited.

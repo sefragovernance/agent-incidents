@@ -1,0 +1,38 @@
+name: Correction to an entry
+description: Report something wrong or out of date in an entry. An affected party gets an answer within five working days.
+title: "Correction: AIR-"
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. To send a correction privately, mail incidents@sefra.io with the subject "Correction" and the entry's id.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry id
+      placeholder: AIR-0001
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or out of date
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link or a reference that shows the correct fact.
+    validations:
+      required: true
+  - type: dropdown
+    id: party
+    attributes:
+      label: Do you speak for the affected organisation?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true

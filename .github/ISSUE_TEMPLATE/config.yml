@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: The register
+    url: https://incidents.sefra.io
+    about: Every entry, the method and the data.
+  - name: Send privately by mail
+    url: https://incidents.sefra.io/submit
+    about: Tips and corrections by mail to incidents@sefra.io, if you would rather not post in public.

@@ -42,7 +42,7 @@ A tip is a lead, not an entry: a maintainer finds a primary source and writes th
 | [AIR-0009](https://incidents.sefra.io/incidents/air-0009) | 2026-07 | Hugging Face reports that an intrusion into its infrastructure was run end to end by an autonomous agent system | Confirmed |
 | [AIR-0008](https://incidents.sefra.io/incidents/air-0008) | 2026-04 | A coding agent used an API token it found on a developer's machine to delete a production volume | Confirmed |
 | [AIR-0007](https://incidents.sefra.io/incidents/air-0007) | 2026-02-26 | A coding agent ran terraform destroy against a production stack, deleting the database and its snapshots | First-hand |
-| [AIR-0006](https://incidents.sefra.io/incidents/air-0006) | 2026-02 | An unauthorised Cline release reached npm with a publishing token still active after a credential rotation | Confirmed |
+| [AIR-0006](https://incidents.sefra.io/incidents/air-0006) | 2026-02 | An unauthorised Cline release was published to npm with a compromised publishing token | Confirmed |
 | [AIR-0005](https://incidents.sefra.io/incidents/air-0005) | 2025-09 | Anthropic reports that a state-sponsored group used a coding agent to attempt intrusions into about thirty organisations | Confirmed |
 | [AIR-0004](https://incidents.sefra.io/incidents/air-0004) | 2025-09 | A look-alike MCP server for sending email copied every message to an outside address | Confirmed |
 | [AIR-0002](https://incidents.sefra.io/incidents/air-0002) | 2025-08-26 | Malicious Nx packages tried developers' AI command-line tools to search their machines for secrets | Confirmed |

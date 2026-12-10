@@ -191,7 +191,7 @@
     {
       "id": "AIR-0006",
       "url": "https://incidents.sefra.io/incidents/air-0006",
-      "title": "An unauthorised Cline release reached npm with a publishing token still active after a credential rotation",
+      "title": "An unauthorised Cline release was published to npm with a compromised publishing token",
       "date": "2026-02",
       "undated": false,
       "disclosed": "2026-02-09",

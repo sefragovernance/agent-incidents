@@ -17,9 +17,10 @@
   <a href="https://sefra.io">Website</a> ·
   <a href="https://docs.sefra.io/">Documentation</a> ·
   <a href="https://sefra.io/blog">Blog</a> ·
+  <a href="https://incidents.sefra.io">Incident register</a> ·
   <a href="https://www.linkedin.com/company/sefragate/">LinkedIn</a> ·
-  <a href="https://www.youtube.com/channel/UCbpE6h-Z2Y6sM4JuaV8NHEg">YouTube</a> ·
-  <a href="https://sefra.io/contact">Request a pilot</a>
+  <a href="https://www.youtube.com/@SefraGovernance">YouTube</a> ·
+  <a href="https://docs.sefra.io/get-started/quickstart/">Try it free for 30 days</a>
 </p>
 
 ## What this repository holds
@@ -59,4 +60,4 @@ The entries and the data are under [CC BY 4.0](https://creativecommons.org/licen
 - [Agent write-safety checklist](https://github.com/sefragovernance/agent-write-checklist): what to require before an AI agent writes to a system of record, under CC BY 4.0
 - [All our repositories](https://github.com/sefragovernance)
 
-[Website](https://sefra.io) · [Documentation](https://docs.sefra.io/) · [Blog](https://sefra.io/blog) · [LinkedIn](https://www.linkedin.com/company/sefragate/) · [YouTube](https://www.youtube.com/channel/UCbpE6h-Z2Y6sM4JuaV8NHEg) · [Request a pilot](https://sefra.io/contact)
+[Website](https://sefra.io) · [Documentation](https://docs.sefra.io/) · [Blog](https://sefra.io/blog) · [Incident register](https://incidents.sefra.io) · [LinkedIn](https://www.linkedin.com/company/sefragate/) · [YouTube](https://www.youtube.com/@SefraGovernance) · [Try it free for 30 days](https://docs.sefra.io/get-started/quickstart/)

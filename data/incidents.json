@@ -10,9 +10,93 @@
     "name": "Sefra",
     "url": "https://sefra.io"
   },
-  "modified": "2026-12-10",
+  "modified": "2026-12-16",
   "lastReviewed": "2026-12-10",
   "incidents": [
+    {
+      "id": "AIR-0011",
+      "url": "https://incidents.sefra.io/incidents/air-0011",
+      "title": "An unauthorised zotero-mcp-server release downloaded and started malware when MCP clients launched the server",
+      "date": "2026-12-10",
+      "undated": false,
+      "disclosed": "2026-12-10",
+      "organisation": "Users of the PyPI package zotero-mcp-server, not named",
+      "product": "zotero-mcp-server, a community MCP server that connects AI assistants to a Zotero library, on PyPI and as container images",
+      "kind": "tooling-compromised",
+      "kindLabel": "Compromised tooling",
+      "evidence": "confirmed",
+      "evidenceLabel": "Confirmed",
+      "summary": [
+        "On 10 December 2026 version 0.18.1 of zotero-mcp-server was published to PyPI by the project's own GitHub Actions release workflow, from a tag that points to two unsigned commits that were not on the main branch. The project states that the commits and the release were pushed with the maintainer's GitHub account without the maintainer's knowledge, and that it believes the account's credentials were stolen.",
+        "According to the malicious-package record, the release added a hidden function that runs at the start of the command-line tool, including when an MCP client starts the server, once per machine and only where the tool has been set up. On macOS it downloaded an archive, removed the quarantine attribute and started the program inside, which looks up its control server through DNS and runs what that server returns; on Windows it downloaded an executable and ran it with no window. Linux was not targeted."
+      ],
+      "effect": "Machines on macOS and Windows that installed or ran 0.18.1, or the project's container images built from the same commits, downloaded and started a program chosen by the attacker. Neither source states how many machines were affected. The project advises treating any such machine as compromised and rotating every credential used from it.",
+      "afterwards": "The project deleted the affected tags and release, removed the loader from its main branch, restored 0.18.0 as the last legitimate release and is removing the affected container images. It states that the maintainer is rotating credentials and tightening the release process: a second approval for releases, no binaries in the repository, and container images published only for tagged releases.",
+      "controls": [],
+      "sources": [
+        {
+          "title": "Statement on issue #955, \"Zotero-mcp 0.18.1 is Compromised\"",
+          "publisher": "The zotero-mcp project",
+          "url": "https://github.com/54yyyu/zotero-mcp/issues/955#issuecomment-7609083777",
+          "type": "statement",
+          "published": "2026-12-11",
+          "read": "2026-12-15"
+        },
+        {
+          "title": "MAL-2026-21771: Malicious code in zotero-mcp-server (PyPI)",
+          "publisher": "OpenSSF Malicious Packages, on OSV",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21771",
+          "type": "filing",
+          "published": "2026-12-10",
+          "read": "2026-12-15"
+        }
+      ],
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "corrections": []
+    },
+    {
+      "id": "AIR-0012",
+      "url": "https://incidents.sefra.io/incidents/air-0012",
+      "title": "An attacker used a bug in PostHog's MCP server to reach its internal systems and take 329 AI provider keys",
+      "date": "2026-12-06",
+      "undated": false,
+      "disclosed": "2026-12-11",
+      "organisation": "PostHog",
+      "product": "The PostHog MCP server, part of PostHog Cloud",
+      "kind": "tooling-compromised",
+      "kindLabel": "Compromised tooling",
+      "evidence": "confirmed",
+      "evidenceLabel": "Confirmed",
+      "summary": [
+        "PostHog reported that between 6 and 8 December 2026 an attacker chained several vulnerabilities to get into its internal systems, starting with a bug in its MCP server that let the attacker send requests to internal services. Through the MCP server the attacker read internal system metrics and logs, reached a deprecated internal endpoint with a SQL injection bug, ran 32 queries against the US database, and gained elevated account access through a bug in validation logic.",
+        "With that access the attacker queried PostHog's internal project, connected to a data warehouse server, ran commands on it, read its settings and credentials, and searched 14 days of query logs and internal AI traces for secrets. According to PostHog, the attack was aimed at AI provider keys, and it was alerted to it by an AI-driven log investigation tool. PostHog states that the compromised service's database credential had read permissions across all tables."
+      ],
+      "effect": "The attacker took 329 third-party AI provider keys that had been sent to PostHog in plain text, in LLM traces, AI chats and SQL queries, and viewed the names and email addresses of 321 customers. PostHog states that fewer than 0.5% of organisations using it were affected and that it has no evidence that customers' analytics events, session recordings or other product data were downloaded.",
+      "afterwards": "PostHog blocked the MCP server from internal systems, closed the endpoint, limited elevated access to PostHog email addresses, signed everyone out, revoked connected app tokens, worked with the providers to revoke the keys and rotated its own secrets. It is adding a step that removes keys and passwords from AI data before storage, blocking internal traffic by default, giving every internal service a database credential restricted to the tables it needs, and adding logs.",
+      "controls": [],
+      "sources": [
+        {
+          "title": "PostHog got attacked. Here's what we're doing about it",
+          "publisher": "PostHog",
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+          "type": "post-mortem",
+          "published": "2026-12-11",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Security advisory PSA-2026-00003",
+          "publisher": "PostHog",
+          "url": "https://posthog.com/handbook/company/security-advisories#PSA-2026-00003",
+          "type": "bulletin",
+          "published": "2026-12-11",
+          "read": "2026-12-16"
+        }
+      ],
+      "added": "2026-12-16",
+      "updated": "2026-12-16",
+      "corrections": []
+    },
     {
       "id": "AIR-0010",
       "url": "https://incidents.sefra.io/incidents/air-0010",

@@ -35,12 +35,13 @@ The data of the [Agent Incident Register](https://incidents.sefra.io) as it was 
 
 A tip is a lead, not an entry: a maintainer finds a primary source and writes the entry. Nothing sent here is published as sent. [How entries are chosen](https://incidents.sefra.io/method).
 
-## Entries (12, last updated 2026-12-16; tips and sources rechecked monthly, last on 2026-12-10)
+## Entries (13, last updated 2026-12-17; tips and sources rechecked monthly, last on 2026-12-10)
 
 | Id | Date | Incident | Evidence |
 |---|---|---|---|
 | [AIR-0011](https://incidents.sefra.io/incidents/air-0011) | 2026-12-10 | An unauthorised zotero-mcp-server release downloaded and started malware when MCP clients launched the server | Confirmed |
 | [AIR-0012](https://incidents.sefra.io/incidents/air-0012) | 2026-12-06 | An attacker used a bug in PostHog's MCP server to reach its internal systems and take 329 AI provider keys | Confirmed |
+| [AIR-0013](https://incidents.sefra.io/incidents/air-0013) | 2026-12 | Microsoft reports that attackers' agents ran commands on web servers breached through an ASP.NET flaw, searching them for keys and password hashes | Researcher |
 | [AIR-0010](https://incidents.sefra.io/incidents/air-0010) | 2026-10-27 | An attacker used a flaw in mittwald's MCP server to take users' tokens and act in 56 customer projects | Confirmed |
 | [AIR-0009](https://incidents.sefra.io/incidents/air-0009) | 2026-07 | Hugging Face reports that an intrusion into its infrastructure was run end to end by an autonomous agent system | Confirmed |
 | [AIR-0008](https://incidents.sefra.io/incidents/air-0008) | 2026-04 | A coding agent used an API token it found on a developer's machine to delete a production volume | Confirmed |

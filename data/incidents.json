@@ -10,7 +10,7 @@
     "name": "Sefra",
     "url": "https://sefra.io"
   },
-  "modified": "2026-12-16",
+  "modified": "2026-12-17",
   "lastReviewed": "2026-12-10",
   "incidents": [
     {
@@ -95,6 +95,40 @@
       ],
       "added": "2026-12-16",
       "updated": "2026-12-16",
+      "corrections": []
+    },
+    {
+      "id": "AIR-0013",
+      "url": "https://incidents.sefra.io/incidents/air-0013",
+      "title": "Microsoft reports that attackers' agents ran commands on web servers breached through an ASP.NET flaw, searching them for keys and password hashes",
+      "date": "2026-12",
+      "undated": true,
+      "disclosed": "2026-12-11",
+      "organisation": "Operators of IIS servers running ASP.NET, not named",
+      "product": "ARTEX, which Microsoft describes as an agentic offensive framework",
+      "kind": "attacker-run",
+      "kindLabel": "Attacker's agent",
+      "evidence": "researcher",
+      "evidenceLabel": "Researcher",
+      "summary": [
+        "Microsoft reported on 11 December 2026 that attackers were exploiting CVE-2026-142748, a remote code execution flaw in ASP.NET on .NET Framework that it calls NemesIIS and patched on 8 December, and that its analysts directly observed ARTEX, which it describes as an agentic offensive framework, in many of the attacks, alongside other frameworks it has not identified. According to Microsoft, ARTEX writes its name and an intent number into the commands it runs.",
+        "On one server, according to Microsoft, ARTEX ran its first command about a second after the server compiled the attacker's code, and over the next 21 minutes its agents searched the application's settings, including its machine key, attempted database queries for account and password-hash data, probed a local Azure Arc identity endpoint and tried privilege-escalation tools. On three other servers they searched configuration files for HashiCorp Vault references, tokens and connection strings, tried to reach domain shares, tried to write a web shell and probed Redis with credential-like arguments; security controls blocked part of this activity. Microsoft does not say when the intrusions took place, how many servers were affected or whose they were."
+      ],
+      "effect": "Attackers' agents ran commands on compromised web servers, searched them for secrets such as machine keys, tokens and connection strings, and attempted queries for account and password-hash data. Microsoft does not state what was taken and names no affected organisation.",
+      "afterwards": null,
+      "controls": [],
+      "sources": [
+        {
+          "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+          "publisher": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "type": "researcher",
+          "published": "2026-12-11",
+          "read": "2026-12-17"
+        }
+      ],
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
       "corrections": []
     },
     {

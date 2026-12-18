@@ -10,9 +10,43 @@
     "name": "Sefra",
     "url": "https://sefra.io"
   },
-  "modified": "2026-12-17",
+  "modified": "2026-12-18",
   "lastReviewed": "2026-12-10",
   "incidents": [
+    {
+      "id": "AIR-0014",
+      "url": "https://incidents.sefra.io/incidents/air-0014",
+      "title": "SafeDep reports that an attacker's ARTEX agent pushed workflows to a GitHub repository under a past contributor's account and copied its Actions secrets",
+      "date": "2026-12-16",
+      "undated": false,
+      "disclosed": "2026-12-16",
+      "organisation": "PKU-Alignment (the safe-rlhf repository)",
+      "product": "ARTEX, an open source, self-hosted penetration-testing platform driven by a language model",
+      "kind": "attacker-run",
+      "kindLabel": "Attacker's agent",
+      "evidence": "researcher",
+      "evidenceLabel": "Researcher",
+      "summary": [
+        "SafeDep reported that on 16 December 2026 six unsigned commits were pushed straight to the main branch of PKU-Alignment/safe-rlhf under the account of a past contributor, between 11:57 and 12:07 UTC. They added GitHub Actions workflows that write the repository's secrets to files on a self-hosted runner, the last version through a reusable workflow called with every secret the caller can read. According to SafeDep, the workflow was then started by hand from the same account, and its run succeeded in 40 seconds.",
+        "SafeDep attributes the work to an ARTEX agent because every file the workflows write goes under a working directory that ARTEX creates for one task and one worker, which it matched to the ARTEX source code, and because the commits came about a minute apart. A minute later the same two workflow files were pushed to a second repository, Sakura-Path/leiyu, under another developer's account; SafeDep cannot see whether they ran. SafeDep states that ARTEX supports approvals and operator steering, so a person may still have approved each step, that it found no flaw in ARTEX, and that it cannot see who registered the self-hosted runner or what role the stolen access had."
+      ],
+      "effect": "According to SafeDep, every repository and organisation secret that the workflow could read in PKU-Alignment/safe-rlhf was copied to a machine the attacker controls. SafeDep does not say which secrets these were.",
+      "afterwards": null,
+      "controls": [],
+      "sources": [
+        {
+          "title": "ARTEX in the Wild: AI Pentest Agents Are Now Running Supply Chain Attacks",
+          "publisher": "SafeDep",
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "type": "researcher",
+          "published": "2026-12-16",
+          "read": "2026-12-18"
+        }
+      ],
+      "added": "2026-12-18",
+      "updated": "2026-12-18",
+      "corrections": []
+    },
     {
       "id": "AIR-0011",
       "url": "https://incidents.sefra.io/incidents/air-0011",
@@ -129,6 +163,82 @@
       ],
       "added": "2026-12-17",
       "updated": "2026-12-17",
+      "corrections": []
+    },
+    {
+      "id": "AIR-0016",
+      "url": "https://incidents.sefra.io/incidents/air-0016",
+      "title": "Lupovis reports that a farm of AI agents took over the Active Directory domains of organisations reached through Mitel MiCollab and IIS servers",
+      "date": "2026-11-23",
+      "undated": false,
+      "disclosed": "2026-12-14",
+      "organisation": "Organisations in the United States and other countries, among them local governments and a town's police department, not named",
+      "product": "OpenCode agents on a self-hosted model, run by a kit its operators call a \"CVE farm\"",
+      "kind": "attacker-run",
+      "kindLabel": "Attacker's agent",
+      "evidence": "researcher",
+      "evidenceLabel": "Researcher",
+      "summary": [
+        "Lupovis reported on 14 December 2026 that it had obtained data from a Russian-speaking crew whose kit runs a controller, ten AI team leads and up to sixty AI workers on one Windows server, each worker an OpenCode agent assigned one victim network and one stage of an attack, with the goal of Domain Admin or a golden ticket. According to the crew's own status files, as Lupovis reports them, a campaign against Mitel MiCollab servers from 23 to 27 November took over 20 Active Directory domains in the United States, among them four local governments, one with its police domain, religious organisations, healthcare and senior living operators, a law firm and a hotel. After the NemesIIS patch of 8 December the farm moved to IIS servers, and by 11 December two networks had golden tickets that the domain controller accepted.",
+        "On 17 December Lupovis reported data from one of the farm's working machines: a second MiCollab round across 116 servers in 22 countries, and the notes of a takeover finished on 16 December of the domain of a small US town's police department. According to those notes, the agents connected through the MiCollab server's PPTP VPN with an account named after a product component and a matching password, found a second account with a trivial password in the built-in Administrators group, and used it to copy every password hash in the domain with DCSync. Lupovis states that these are the agents' own records, that it did not test any victim system, and that the notes do not say whether the farm sells access, extorts victims or uses the data itself."
+      ],
+      "effect": "According to the farm's records as Lupovis reports them, Active Directory domains were taken over, every password hash of the police department's domain was copied, and the notes list the shares holding case files, records and dispatch as the next step. The same round read 1,276 user records with names, phone numbers, logins and email addresses from 22 MiCollab servers without a login.",
+      "afterwards": null,
+      "controls": [],
+      "sources": [
+        {
+          "title": "Inside a Russian-language AI CVE farm: 60 agents, one goal, golden tickets",
+          "publisher": "Lupovis",
+          "url": "https://www.lupovis.io/blog/ai-cve-farm-60-agents-domain-admin-golden-tickets",
+          "type": "researcher",
+          "published": "2026-12-14",
+          "read": "2026-12-18"
+        },
+        {
+          "title": "The handover note: how an AI attack farm took a US police domain through its phone system",
+          "publisher": "Lupovis",
+          "url": "https://www.lupovis.io/blog/ai-cve-farm-handover-micollab-pptp-police-domain-admin",
+          "type": "researcher",
+          "published": "2026-12-17",
+          "read": "2026-12-18"
+        }
+      ],
+      "added": "2026-12-18",
+      "updated": "2026-12-18",
+      "corrections": []
+    },
+    {
+      "id": "AIR-0015",
+      "url": "https://incidents.sefra.io/incidents/air-0015",
+      "title": "Lupovis reports that an attacker's agent read a fashion retailer's product catalogue and an aviation retailer's customer records, and wrote to a live catalogue by mistake",
+      "date": "2026-11",
+      "undated": false,
+      "disclosed": "2026-12-16",
+      "organisation": "Retail web shops in Europe and the United States, not named",
+      "product": "An automated agent driven by one operator; the sources do not name it",
+      "kind": "attacker-run",
+      "kindLabel": "Attacker's agent",
+      "evidence": "researcher",
+      "evidenceLabel": "Researcher",
+      "summary": [
+        "Lupovis reported on 16 December 2026 that it had obtained data from an operator's infrastructure, including an agent's per-target working folders, scripts, saved responses and its own written reports. According to Lupovis, over about seventeen days in late November one operator drove the agent against at least eleven retail web shops in six countries; the agent's reports describe the work as a read-only, in-scope penetration test, and none of the shops had authorised it. Most attempts were blocked.",
+        "At an Italian fashion house, according to Lupovis, a search endpoint fetched a URL the agent supplied and sent along a bearer token for the retailer's production product-information service. The agent used the token to read the catalogue, and a probe created an empty product in the live production catalogue; the agent's cleanup script records this as accidental and issues a delete, and no log confirms that the delete took effect. At a US aviation retailer, an impersonation endpoint without authentication issued administrator sessions, and a signing secret shared across environments let sessions minted on a test host work on production."
+      ],
+      "effect": "According to Lupovis, the agent read a collection of 82,584 product records and created a product in the fashion retailer's live catalogue, and through administrator sessions read user, purchase and pilot-certification records of the aviation retailer, including email and network addresses, certification tracking numbers and phone numbers. Lupovis states that no payment data was taken in the cases it can see.",
+      "afterwards": null,
+      "controls": [],
+      "sources": [
+        {
+          "title": "The \"authorised pentest\" nobody authorised: one AI agent working a dozen retail shops",
+          "publisher": "Lupovis",
+          "url": "https://www.lupovis.io/blog/ai-agent-authorised-pentest-retail-shops",
+          "type": "researcher",
+          "published": "2026-12-16",
+          "read": "2026-12-18"
+        }
+      ],
+      "added": "2026-12-18",
+      "updated": "2026-12-18",
       "corrections": []
     },
     {

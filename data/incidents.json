@@ -10,7 +10,7 @@
     "name": "Sefra",
     "url": "https://sefra.io"
   },
-  "modified": "2026-12-18",
+  "modified": "2026-12-19",
   "lastReviewed": "2026-12-10",
   "incidents": [
     {
@@ -163,6 +163,41 @@
       ],
       "added": "2026-12-17",
       "updated": "2026-12-17",
+      "corrections": []
+    },
+    {
+      "id": "AIR-0017",
+      "url": "https://incidents.sefra.io/incidents/air-0017",
+      "title": "Zafran reports that an attacker's ARTEX agent gained footholds in four US federal agencies and copied data from a university research platform",
+      "date": "2026-11-27",
+      "undated": false,
+      "disclosed": "2026-12-17",
+      "organisation": "Four US federal agencies, a university research platform and an association of federal employees, not named",
+      "product": "ARTEX, a publicly released agentic offensive framework",
+      "kind": "attacker-run",
+      "kindLabel": "Attacker's agent",
+      "evidence": "researcher",
+      "evidenceLabel": "Researcher",
+      "summary": [
+        "Zafran reported on 17 December 2026 that from 27 November to 14 December 2026 an actor used an ARTEX agent in a campaign against the US federal government, based on the attacker's own files. According to Zafran, the agent swept more than fifteen federal departments and agencies, gained footholds within about a week in four of them, on a university research platform and at an association of federal employees, mostly through test, staging and development systems reachable from the internet, and from 7 December turned to intelligence agencies and the State Department, where no access was observed. Zafran counts about 47,000 units of work and up to 150 billion tokens over 18 days.",
+        "At one bureau, according to Zafran, the agent registered an account in a public identity sandbox that the bureau's test sign-in service accepted, signed in to the bureau's test IT-service portal and collected help-desk articles and attachments, most of them from guides to resetting staff passwords; its attempts to carry this access into production were rejected. In a department office's software repository, using an API credential whose origin Zafran could not determine, it added a fake Microsoft 365 sign-in overlay to software records and scheduled two of them for resubmission to the staff review queue; Zafran does not show that a reviewer entered credentials. On the university platform it gained code execution on the database servers through PostgreSQL superuser privileges.",
+        "Zafran describes the actor as Chinese-speaking, assesses with high confidence that the campaign sought lasting access for intelligence collection, and does not attribute it to a known group. It names no victim, states that it reported the findings to the affected organisations and to CISA, and states that CISA has confirmed the activity and that the affected bureau has revoked the actor's artefacts and remediated the policy and configuration gaps."
+      ],
+      "effect": "According to Zafran, the agent copied source code, keys and database dumps from the university research platform and used one of its virtual machines to send mail with a forged government sender, took help-desk material from a bureau's test portal, added a credential-harvesting overlay to records in a department's software repository, and held access through which it could reach over 300 GB of federal records.",
+      "afterwards": null,
+      "controls": [],
+      "sources": [
+        {
+          "title": "No Zero-Day Required: AI Agents Breached Four Federal Agencies in One Week, Then Turned to the U.S. Intel Community in an Apparent Intelligence-Led Operation",
+          "publisher": "Zafran",
+          "url": "https://www.zafran.io/resources/ai-agents-breached-federal-agencies",
+          "type": "researcher",
+          "published": "2026-12-17",
+          "read": "2026-12-19"
+        }
+      ],
+      "added": "2026-12-19",
+      "updated": "2026-12-19",
       "corrections": []
     },
     {

@@ -35,7 +35,7 @@ The data of the [Agent Incident Register](https://incidents.sefra.io) as it was 
 
 A tip is a lead, not an entry: a maintainer finds a primary source and writes the entry. Nothing sent here is published as sent. [How entries are chosen](https://incidents.sefra.io/method).
 
-## Entries (16, last updated 2026-12-18; tips and sources rechecked monthly, last on 2026-12-10)
+## Entries (17, last updated 2026-12-19; tips and sources rechecked monthly, last on 2026-12-10)
 
 | Id | Date | Incident | Evidence |
 |---|---|---|---|
@@ -43,6 +43,7 @@ A tip is a lead, not an entry: a maintainer finds a primary source and writes th
 | [AIR-0011](https://incidents.sefra.io/incidents/air-0011) | 2026-12-10 | An unauthorised zotero-mcp-server release downloaded and started malware when MCP clients launched the server | Confirmed |
 | [AIR-0012](https://incidents.sefra.io/incidents/air-0012) | 2026-12-06 | An attacker used a bug in PostHog's MCP server to reach its internal systems and take 329 AI provider keys | Confirmed |
 | [AIR-0013](https://incidents.sefra.io/incidents/air-0013) | 2026-12 | Microsoft reports that attackers' agents ran commands on web servers breached through an ASP.NET flaw, searching them for keys and password hashes | Researcher |
+| [AIR-0017](https://incidents.sefra.io/incidents/air-0017) | 2026-11-27 | Zafran reports that an attacker's ARTEX agent gained footholds in four US federal agencies and copied data from a university research platform | Researcher |
 | [AIR-0016](https://incidents.sefra.io/incidents/air-0016) | 2026-11-23 | Lupovis reports that a farm of AI agents took over the Active Directory domains of organisations reached through Mitel MiCollab and IIS servers | Researcher |
 | [AIR-0015](https://incidents.sefra.io/incidents/air-0015) | 2026-11 | Lupovis reports that an attacker's agent read a fashion retailer's product catalogue and an aviation retailer's customer records, and wrote to a live catalogue by mistake | Researcher |
 | [AIR-0010](https://incidents.sefra.io/incidents/air-0010) | 2026-10-27 | An attacker used a flaw in mittwald's MCP server to take users' tokens and act in 56 customer projects | Confirmed |

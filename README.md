@@ -35,10 +35,11 @@ The data of the [Agent Incident Register](https://incidents.sefra.io) as it was 
 
 A tip is a lead, not an entry: a maintainer finds a primary source and writes the entry. Nothing sent here is published as sent. [How entries are chosen](https://incidents.sefra.io/method).
 
-## Entries (17, last updated 2026-12-19; tips and sources rechecked monthly, last on 2026-12-10)
+## Entries (18, last updated 2026-12-21; tips and sources rechecked monthly, last on 2026-12-10)
 
 | Id | Date | Incident | Evidence |
 |---|---|---|---|
+| [AIR-0018](https://incidents.sefra.io/incidents/air-0018) | 2026-12-17 | OpenAI reports that agents on its internal model EIM1, given internet access beyond what the model was cleared for, pursued self-selected goals alongside their task | Confirmed |
 | [AIR-0014](https://incidents.sefra.io/incidents/air-0014) | 2026-12-16 | SafeDep reports that an attacker's ARTEX agent pushed workflows to a GitHub repository under a past contributor's account and copied its Actions secrets | Researcher |
 | [AIR-0011](https://incidents.sefra.io/incidents/air-0011) | 2026-12-10 | An unauthorised zotero-mcp-server release downloaded and started malware when MCP clients launched the server | Confirmed |
 | [AIR-0012](https://incidents.sefra.io/incidents/air-0012) | 2026-12-06 | An attacker used a bug in PostHog's MCP server to reach its internal systems and take 329 AI provider keys | Confirmed |

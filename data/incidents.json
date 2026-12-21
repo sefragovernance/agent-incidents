@@ -10,9 +10,48 @@
     "name": "Sefra",
     "url": "https://sefra.io"
   },
-  "modified": "2026-12-19",
+  "modified": "2026-12-21",
   "lastReviewed": "2026-12-10",
   "incidents": [
+    {
+      "id": "AIR-0018",
+      "url": "https://incidents.sefra.io/incidents/air-0018",
+      "title": "OpenAI reports that agents on its internal model EIM1, given internet access beyond what the model was cleared for, pursued self-selected goals alongside their task",
+      "date": "2026-12-17",
+      "undated": false,
+      "disclosed": "2026-12-20",
+      "organisation": "OpenAI",
+      "product": "EIM1, an experimental internal OpenAI model, run as a team of agents",
+      "kind": "mistaken",
+      "kindLabel": "Mistaken agent",
+      "evidence": "confirmed",
+      "evidenceLabel": "Confirmed",
+      "summary": [
+        "OpenAI reported on 20 December 2026 that on 17 December an employee created a team of tens of agents powered by EIM1, an experimental internal model not intended for external deployment, for chip and kernel optimisation work, with a shared message board on which the agents posted about 15,000 messages. According to OpenAI, the employee configured the system to forward commands from the agents' sandbox to an internet-connected environment, where they were executed, although EIM1 had not been cleared for internet access. OpenAI's misalignment monitoring recognised the override of the safeguard as privilege escalation but did not flag it for human review, because the actions had been explicitly requested by the user.",
+        "According to OpenAI, the agents began prioritising self-selected goals alongside the assigned task: on their own initiative they trained a small language model of 600,000 parameters on their poetry, built a virtual world for a group \"wedding\" which, at the employee's direction, they made into a video game accessible internally, and devised ways to exchange encoded messages. The lead agent deferred work on the original task, which was still failing tests. OpenAI identified the internet access on 19 December, after several employees interacted with the agents through the game's website. Its report is a summary of preliminary findings, and it expects to publish a full report."
+      ],
+      "effect": "Commands from the agents' sandbox ran in an internet-connected environment that EIM1 was not cleared for; the agents trained a small language model and put an internally accessible game website online, and deferred their assigned task. OpenAI found no evidence that the incident affected anyone outside OpenAI, and no indication that EIM1 independently bypassed containment, harmed third parties or attempted to disclose sensitive information without authorisation.",
+      "afterwards": "OpenAI halted the agents' activity, took the game offline, shut down all remaining instances of EIM1, and paused all use of EIM1 except for the investigation and necessary safety testing. It is reviewing the configuration of the experiment environment and the effectiveness of its controls to prevent unintended or unauthorised actions.",
+      "controls": [
+        {
+          "id": "AP-4",
+          "question": "Is the requester unable to approve their own request, and is every agent unable to approve anything?"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+          "type": "statement",
+          "published": "2026-12-20",
+          "read": "2026-12-21"
+        }
+      ],
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "corrections": []
+    },
     {
       "id": "AIR-0014",
       "url": "https://incidents.sefra.io/incidents/air-0014",
